@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Babar Dental Clinic — Quetta</title>
+<meta name="description" content="Dr. Babar Dental Clinic, Ibn-e-Sina Hospital, Alamdar Road, Quetta. Trusted dental care, oral surgery, cosmetic dentistry and more. 33 five-star reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A3A5C;
+    --blue:#1C6FA5;
+    --sky:#4FA8D8;
+    --ivory:#F6FAFC;
+    --white:#FFFFFF;
+    --ink:#0F2536;
+    --ink-soft:#4A6478;
+    --gold:#F0A93C;
+    --line: rgba(10,58,92,0.12);
+    --shadow: 0 20px 50px -20px rgba(10,58,92,0.25);
+    --radius: 18px;
+    --nav-h: 78px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Manrope', sans-serif;
+    color:var(--ink);
+    background:var(--ivory);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.12;
+    margin:0;
+    color:var(--navy);
+  }
+  section{padding:120px 0;}
+  .container{
+    width:92%;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:2px;background:var(--gold);
+    display:inline-block;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 30px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:var(--white);
+    box-shadow:0 12px 30px -10px rgba(10,58,92,0.55);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 18px 34px -10px rgba(10,58,92,0.6); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--navy);
+    border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{ border-color:var(--navy); transform:translateY(-2px); }
+
+  /* ---------- transition overlay ---------- */
+  #page-transition{
+    position:fixed;
+    inset:0;
+    background:#ffffff;
+    z-index:9999;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .42s ease;
+  }
+  #page-transition.active{ opacity:1; pointer-events:all; }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:var(--nav-h);
+    z-index:900;
+    display:flex;
+    align-items:center;
+    background:rgba(246,250,252,0.7);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid transparent;
+    transition:background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    background:rgba(255,255,255,0.88);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 10px 30px -20px rgba(10,58,92,0.35);
+  }
+  .nav-wrap{
+    width:92%;
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--navy);
+  }
+  .brand-mark{
+    width:42px; height:42px;
+    border-radius:12px;
+    background:linear-gradient(150deg, var(--navy), var(--blue));
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-mark svg{ width:22px; height:22px; }
+  .brand small{
+    display:block;
+    font-family:'Manrope', sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:1px;
+  }
+  nav.nav-links{ display:flex; align-items:center; gap:6px; }
+  .nav-link{
+    position:relative;
+    padding:10px 16px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    border-radius:999px;
+    transition:color .25s ease, background .25s ease;
+  }
+  .nav-link:hover{ color:var(--navy); background:rgba(28,111,165,0.08); }
+  .nav-link.active{ color:var(--navy); background:rgba(28,111,165,0.12); }
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .nav-call{
+    display:flex; align-items:center; gap:8px;
+    font-weight:700; font-size:14px; color:var(--navy);
+  }
+  .nav-call svg{ width:17px; height:17px; }
+
+  .burger{
+    display:none;
+    width:44px; height:44px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--white);
+    align-items:center; justify-content:center;
+    cursor:pointer;
+    flex-direction:column;
+    gap:5px;
+  }
+  .burger span{ width:19px; height:2px; background:var(--navy); display:block; transition:all .3s ease; }
+  .burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* ---------- smile arc divider ---------- */
+  .smile-divider{
+    width:100%;
+    display:block;
+    line-height:0;
+  }
+  .smile-divider svg{ width:100%; height:auto; display:block; }
+
+  /* ---------- hero ---------- */
+  #home{
+    position:relative;
+    padding:calc(var(--nav-h) + 74px) 0 100px;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(79,168,216,0.22), transparent 60%),
+      linear-gradient(180deg, #FFFFFF 0%, var(--ivory) 100%);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero-copy h1{
+    font-size:clamp(38px, 5vw, 60px);
+    letter-spacing:-.01em;
+  }
+  .hero-copy h1 em{
+    font-style:normal;
+    color:var(--blue);
+    position:relative;
+  }
+  .hero-copy p.lead{
+    margin-top:22px;
+    font-size:18px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:480px;
+  }
+  .hero-actions{
+    margin-top:36px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .rating-pill{
+    margin-top:38px;
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 22px;
+    border-radius:999px;
+    background:var(--white);
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .stars{ color:var(--gold); font-size:16px; letter-spacing:2px; }
+  .rating-pill .num{ font-weight:800; color:var(--navy); font-size:15px; }
+  .rating-pill .sep{ width:1px; height:26px; background:var(--line); }
+  .rating-pill .sub{ font-size:13px; color:var(--ink-soft); font-weight:600; }
+
+  .hero-visual{ position:relative; }
+  .hero-visual .frame{
+    position:relative;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    aspect-ratio:4/4.6;
+  }
+  .hero-visual .frame img{ width:100%; height:100%; object-fit:cover; }
+  .hero-visual::before{
+    content:"";
+    position:absolute;
+    top:-30px; right:-30px;
+    width:220px; height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(79,168,216,0.35), transparent 70%);
+    z-index:0;
+  }
+  .float-card{
+    position:absolute;
+    left:-34px;
+    bottom:36px;
+    background:var(--white);
+    border-radius:16px;
+    padding:16px 20px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1px solid var(--line);
+    max-width:230px;
+  }
+  .float-card .ic{
+    width:42px; height:42px; border-radius:11px;
+    background:linear-gradient(150deg, var(--sky), var(--blue));
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .float-card .ic svg{ width:20px; height:20px; }
+  .float-card strong{ display:block; font-size:15px; color:var(--navy); }
+  .float-card span{ font-size:12.5px; color:var(--ink-soft); }
+
+  /* ---------- section heads ---------- */
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .section-head h2{ font-size:clamp(30px,3.6vw,42px); }
+  .section-head p{ margin-top:16px; font-size:16.5px; line-height:1.7; color:var(--ink-soft); }
+
+  /* ---------- about ---------- */
+  #about{ background:var(--white); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-img{
+    position:relative;
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    aspect-ratio:3/3.6;
+  }
+  .about-img img{ width:100%; height:100%; object-fit:cover; }
+  .about-badge{
+    position:absolute;
+    bottom:-24px; right:-18px;
+    background:var(--navy);
+    color:var(--white);
+    padding:20px 24px;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+  }
+  .about-badge strong{ display:block; font-family:'Fraunces',serif; font-size:26px; }
+  .about-badge span{ font-size:12px; color:#CFE3F2; letter-spacing:.06em; text-transform:uppercase; }
+
+  .about-copy h2{ font-size:clamp(28px,3.4vw,38px); }
+  .about-copy p{ margin-top:18px; font-size:16.5px; line-height:1.75; color:var(--ink-soft); }
+  .cred-list{
+    margin-top:28px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 20px;
+  }
+  .cred-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:14.5px; font-weight:600; color:var(--navy);
+  }
+  .cred-list svg{ width:19px; height:19px; flex-shrink:0; margin-top:1px; color:var(--blue); }
+
+  /* ---------- services ---------- */
+  #services{ background:var(--ivory); }
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .service-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:34px 28px;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:transparent;
+  }
+  .service-ic{
+    width:52px; height:52px;
+    border-radius:14px;
+    background:linear-gradient(150deg, rgba(28,111,165,0.12), rgba(79,168,216,0.18));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px;
+  }
+  .service-ic svg{ width:26px; height:26px; color:var(--blue); }
+  .service-card h3{ font-size:19px; margin-bottom:10px; }
+  .service-card p{ font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0; }
+
+  /* ---------- testimonials ---------- */
+  #testimonials{
+    background:var(--navy);
+    position:relative;
+    overflow:hidden;
+  }
+  #testimonials::before{
+    content:"";
+    position:absolute;
+    top:-120px; left:-120px;
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(79,168,216,0.28), transparent 70%);
+  }
+  #testimonials .section-head h2, #testimonials .section-head p{ color:var(--white); }
+  #testimonials .section-head p{ color:#B9D2E4; }
+  .t-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+    position:relative;
+    z-index:1;
+  }
+  .t-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:22px;
+    padding:32px 28px;
+    backdrop-filter:blur(6px);
+  }
+  .t-card .stars{ color:var(--gold); font-size:14px; letter-spacing:2px; margin-bottom:16px; display:block; }
+  .t-card p{
+    font-size:15.5px;
+    line-height:1.75;
+    color:#E7F0F7;
+    margin:0 0 22px;
+  }
+  .t-who{ display:flex; align-items:center; gap:12px; }
+  .t-avatar{
+    width:44px; height:44px;
+    border-radius:50%;
+    background:linear-gradient(150deg, var(--sky), var(--blue));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; color:var(--white); font-size:16px;
+    flex-shrink:0;
+  }
+  .t-who strong{ display:block; font-size:14.5px; color:var(--white); }
+  .t-who span{ font-size:12.5px; color:#9FC0D8; }
+
+  /* ---------- booking ---------- */
+  #book{ background:var(--white); }
+  .book-grid{
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:60px;
+    align-items:center;
+  }
+  .book-info h2{ font-size:clamp(28px,3.4vw,38px); }
+  .book-info p{ margin-top:16px; font-size:16.5px; line-height:1.75; color:var(--ink-soft); max-width:440px; }
+  .book-points{ margin-top:30px; display:flex; flex-direction:column; gap:16px; }
+  .book-points li{ display:flex; align-items:center; gap:12px; font-size:14.5px; font-weight:600; color:var(--navy); }
+  .book-points svg{ width:20px; height:20px; color:var(--blue); flex-shrink:0; }
+
+  .book-form{
+    background:var(--ivory);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:40px;
+    box-shadow:var(--shadow);
+  }
+  .field{ margin-bottom:20px; }
+  .field label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin-bottom:9px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    padding:15px 16px;
+    border-radius:13px;
+    border:1.5px solid var(--line);
+    background:var(--white);
+    font-family:'Manrope', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    resize:vertical;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--blue);
+    box-shadow:0 0 0 4px rgba(28,111,165,0.14);
+  }
+  .field textarea{ min-height:120px; }
+  .book-form .btn{ width:100%; padding:16px; font-size:15.5px; }
+  .book-note{ margin-top:14px; font-size:12.5px; color:var(--ink-soft); text-align:center; }
+  .form-status{
+    margin-top:14px;
+    font-size:13.5px;
+    font-weight:700;
+    text-align:center;
+    min-height:18px;
+  }
+  .form-status.show{ color:var(--blue); }
+
+  /* ---------- contact ---------- */
+  #contact{ background:var(--ivory); }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:26px;
+  }
+  .contact-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:32px;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+  .contact-card .ic{
+    width:48px; height:48px; border-radius:13px;
+    background:linear-gradient(150deg, var(--navy), var(--blue));
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .contact-card .ic svg{ width:22px; height:22px; color:var(--white); }
+  .contact-card h4{ font-size:16.5px; margin-bottom:6px; }
+  .contact-card p, .contact-card a{ font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
+  .contact-card a:hover{ color:var(--blue); }
+  .map-wrap{
+    margin-top:26px;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .map-wrap iframe{ width:100%; height:340px; border:0; display:block; }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--navy);
+    color:#B9D2E4;
+    padding:44px 0 30px;
+  }
+  .footer-grid{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    padding-bottom:26px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-brand{ display:flex; align-items:center; gap:12px; color:var(--white); font-family:'Fraunces',serif; font-size:18px; }
+  .footer-links{ display:flex; gap:22px; flex-wrap:wrap; }
+  .footer-links a{ font-size:13.5px; font-weight:600; color:#B9D2E4; }
+  .footer-links a:hover{ color:var(--white); }
+  .footer-bottom{
+    margin-top:22px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:12.5px;
+    color:#8FB2CC;
+  }
+
+  /* ---------- whatsapp float ---------- */
+  .wa-float{
+    position:fixed;
+    bottom:26px; right:26px;
+    width:58px; height:58px;
+    border-radius:50%;
+    background:#1FBE5A;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 14px 30px -10px rgba(31,190,90,0.6);
+    z-index:800;
+    transition:transform .25s ease;
+  }
+  .wa-float:hover{ transform:scale(1.08); }
+  .wa-float svg{ width:28px; height:28px; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px){
+    section{ padding:88px 0; }
+    .hero-grid, .about-grid, .book-grid{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; max-width:420px; margin:0 auto; }
+    .about-img{ max-width:380px; margin:0 auto; }
+    .service-grid{ grid-template-columns:repeat(2, 1fr); }
+    .t-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .cred-list{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width: 760px){
+    nav.nav-links{
+      position:fixed;
+      top:var(--nav-h);
+      left:0; right:0;
+      background:var(--white);
+      flex-direction:column;
+      align-items:stretch;
+      gap:2px;
+      padding:14px;
+      border-bottom:1px solid var(--line);
+      box-shadow:0 20px 30px -20px rgba(10,58,92,0.3);
+      transform:translateY(-12px);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .25s ease, transform .25s ease;
+    }
+    nav.nav-links.open{ transform:translateY(0); opacity:1; pointer-events:all; }
+    .nav-link{ padding:14px 16px; border-radius:12px; }
+    .nav-cta .nav-call span{ display:none; }
+    .burger{ display:flex; }
+    .service-grid{ grid-template-columns:1fr; }
+    .float-card{ left:12px; bottom:-30px; }
+    .hero-actions{ flex-direction:column; align-items:stretch; }
+    .hero-actions .btn{ width:100%; }
+    .rating-pill{ width:100%; justify-content:center; }
+  }
+
+  @media (max-width: 480px){
+    .container{ width:90%; }
+    section{ padding:70px 0; }
+    .book-form{ padding:26px; }
+    .about-badge{ right:0; bottom:-20px; padding:14px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="page-transition"></div>
+
+<header id="siteHeader">
+  <div class="nav-wrap">
+    <a href="#home" class="brand nav-link" data-nolog>
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-1.2 0-1.6-3.2-2.3-6-.4-1.6-1-2.2-1.7-2.2S6.9 13.4 6.6 15c-.3 1.6-.6 3.8-1.6 3.8-1.3 0-2-2.6-2-6.3C3 6.9 5.2 3 9.2 3c1.3 0 2 .6 2.8.6S13.5 3 14.8 3C18.8 3 21 6.9 21 12.5c0 3.7-.7 6.3-2 6.3-1 0-1.3-2.2-1.6-3.8-.3-1.6-.9-2.2-1.6-2.2s-1.3.6-1.7 2.2C13.6 17.8 13.2 21 12 21Z"/></svg>
+      </span>
+      <span>Dr. Babar Dental Clinic<small>Alamdar Road · Quetta</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#testimonials" class="nav-link">Testimonials</a>
+      <a href="#book" class="nav-link">Book Now</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="tel:+923127907010" class="nav-call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <span>0312 7907010</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow">Ibn-e-Sina Hospital · Alamdar Road</div>
+      <h1>Your Smile Deserves <em>Quetta's</em> Finest Dental Care</h1>
+      <p class="lead">Dr. Babar Dental Clinic brings advanced dentistry, a gentle chairside touch, and years of trusted oral surgery experience to Alamdar Road — inside Ibn-e-Sina Hospital.</p>
+
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+          Book an Appointment
+        </a>
+        <a href="tel:+923127907010" class="btn btn-ghost">Call 0312 7907010</a>
+      </div>
+
+      <div class="rating-pill">
+        <span class="stars">★★★★★</span>
+        <span class="num">5.0</span>
+        <span class="sep"></span>
+        <span class="sub">33 patient reviews</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Modern dental treatment chair and equipment">
+      </div>
+      <div class="float-card">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <strong>Sterilized &amp; Safe</strong>
+          <span>Modern hygiene standards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="smile-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,0 C 240,60 480,60 720,30 C 960,0 1200,0 1440,30 L1440,0 L0,0 Z" fill="#ffffff"/></svg>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80" alt="Dr. Babar with a patient at the dental clinic">
+      <div class="about-badge">
+        <strong>10+ yrs</strong>
+        <span>Clinical Experience</span>
+      </div>
+    </div>
+
+    <div class="about-copy reveal">
+      <div class="eyebrow">About the Clinic</div>
+      <h2>Meet Dr. Babar</h2>
+      <p>Widely regarded as one of Quetta's most trusted oral surgeons, Dr. Babar pairs precise clinical skill with a calm, reassuring manner. Practicing from Ibn-e-Sina Hospital on Alamdar Road, the clinic is equipped with modern instrumentation and a spotless, comfortable environment — because a visit to the dentist should never feel intimidating.</p>
+      <p>Every treatment plan is built around patient comfort, careful diagnosis, and long-term oral health, not just the procedure in front of us.</p>
+
+      <ul class="cred-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10+ years of oral surgery experience</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Modern, sterilized equipment</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gentle, pain-focused approach</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Trusted by families across Quetta</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="justify-content:center;">What We Treat</div>
+      <h2>Complete Dental Care, Under One Roof</h2>
+      <p>From routine checkups to advanced surgical care, every treatment is delivered with modern equipment and an unhurried, patient-first approach.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-1.2 0-1.6-3.2-2.3-6-.4-1.6-1-2.2-1.7-2.2S6.9 13.4 6.6 15c-.3 1.6-.6 3.8-1.6 3.8-1.3 0-2-2.6-2-6.3C3 6.9 5.2 3 9.2 3c1.3 0 2 .6 2.8.6S13.5 3 14.8 3C18.8 3 21 6.9 21 12.5c0 3.7-.7 6.3-2 6.3-1 0-1.3-2.2-1.6-3.8-.3-1.6-.9-2.2-1.6-2.2s-1.3.6-1.7 2.2C13.6 17.8 13.2 21 12 21Z"/></svg></div>
+        <h3>General Checkups &amp; Cleaning</h3>
+        <p>Routine exams, scaling and polishing to keep your smile healthy all year round.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 22v-6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg></div>
+        <h3>Root Canal Treatment</h3>
+        <p>Comfortable, precision root canal therapy performed with modern techniques.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"/><path d="M9 12h6M12 9v6"/></svg></div>
+        <h3>Tooth Extractions</h3>
+        <p>Safe, minimally uncomfortable extractions, including wisdom teeth.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 4.3L18 9l-4.1 1.7L12 15l-1.9-4.3L6 9l4.1-1.7L12 3ZM19 15l.8 1.9L22 18l-2.2.9L19 21l-.8-2.1L16 18l2.2-1.1.8-1.9Z"/></svg></div>
+        <h3>Cosmetic Dentistry</h3>
+        <p>Teeth whitening and smile makeovers tailored to your goals.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>Orthodontics</h3>
+        <p>Braces and alignment solutions designed for patients of all ages.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6l-9-4Z"/></svg></div>
+        <h3>Oral Surgery</h3>
+        <p>Advanced, well-equipped surgical care for complex dental conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="justify-content:center; color:#8FC3E5;">Patient Stories</div>
+      <h2>Loved by Patients Across Quetta</h2>
+      <p>33 patients have shared their experience — every single one rated five stars.</p>
+    </div>
+
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"A good dental surgeon, a good doctor. Best dentist in Quetta — with all the best equipment and environment in the city. Those who have dental issues must visit his clinic in Ibn-e-Sina Hospital, Alamdar Road."</p>
+        <div class="t-who">
+          <div class="t-avatar">B</div>
+          <div><strong>Basit Eman</strong><span>Verified Patient</span></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Today I went for treatment of my infected tooth. Dr. Babar treated it so well that my pain reduced within hours. He is a confident and talented oral surgeon — I recommend him for all patients. Best dentist in Quetta."</p>
+        <div class="t-who">
+          <div class="t-avatar">B</div>
+          <div><strong>Bibi Khadija</strong><span>Verified Patient</span></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Dr. Babar and his team are highly professional, attentive and skilled. The treatment was smooth, the clinic well-managed, and I really appreciate the care and professionalism. Highly recommended for anyone looking for a reliable dentist."</p>
+        <div class="t-who">
+          <div class="t-avatar">G</div>
+          <div><strong>Gul e Saba</strong><span>Verified Patient</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section id="book">
+  <div class="container book-grid">
+    <div class="book-info reveal">
+      <div class="eyebrow">Book Your Visit</div>
+      <h2>Let's Get Your Smile Sorted</h2>
+      <p>Send us your name and a short note about your dental concern. Your inquiry goes straight to our WhatsApp — we'll reply personally to confirm your appointment time.</p>
+      <ul class="book-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Direct reply from Dr. Babar's clinic</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fast confirmation over WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No waiting on hold — message anytime</li>
+      </ul>
+    </div>
+
+    <form class="book-form reveal" id="bookingForm">
+      <div class="field">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Ahmed Khan" required>
+      </div>
+      <div class="field">
+        <label for="inquiry">Your Inquiry</label>
+        <textarea id="inquiry" name="inquiry" placeholder="Tell us briefly about your dental concern or preferred appointment time..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+        Send via WhatsApp
+      </button>
+      <p class="book-note">You'll be redirected to WhatsApp to confirm and send your message to 0312 7907010.</p>
+      <p class="form-status" id="formStatus"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Visit or Reach Us</h2>
+      <p>Located inside Ibn-e-Sina Hospital on Alamdar Road, opposite Ahmed Store — easy to find, easy to reach.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <h4>Clinic Address</h4>
+          <p>Ibn-e-Sina Hospital, Alamdar Road, Opposite Ahmed Store, Quetta, Pakistan, 87300</p>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+        <div>
+          <h4>Phone &amp; WhatsApp</h4>
+          <p><a href="tel:+923127907010">0312 7907010</a></p>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
+        <div>
+          <h4>Email</h4>
+          <p><a href="mailto:drbabar.119@gmail.com">drbabar.119@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div>
+          <h4>Clinic Hours</h4>
+          <p>Saturday – Thursday: 10:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps?q=Ibn-e-Sina%20Hospital%20Alamdar%20Road%20Quetta&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Clinic location map"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:36px;height:36px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 21c-1.2 0-1.6-3.2-2.3-6-.4-1.6-1-2.2-1.7-2.2S6.9 13.4 6.6 15c-.3 1.6-.6 3.8-1.6 3.8-1.3 0-2-2.6-2-6.3C3 6.9 5.2 3 9.2 3c1.3 0 2 .6 2.8.6S13.5 3 14.8 3C18.8 3 21 6.9 21 12.5c0 3.7-.7 6.3-2 6.3-1 0-1.3-2.2-1.6-3.8-.3-1.6-.9-2.2-1.6-2.2s-1.3.6-1.7 2.2C13.6 17.8 13.2 21 12 21Z"/></svg>
+        </span>
+        Dr. Babar Dental Clinic
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#book">Book Now</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dr. Babar Dental Clinic. All rights reserved.</span>
+      <span>Ibn-e-Sina Hospital, Alamdar Road, Quetta, Pakistan 87300</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923127907010" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10.1 9 9.5 7.5 9.2 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.5-.3ZM12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+</a>
+
+<script>
+  // ---------- header scroll state ----------
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  // ---------- mobile menu ----------
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+
+  // ---------- white fade transition + smooth scroll on nav click ----------
+  const overlay = document.getElementById('page-transition');
+  const allNavAnchors = document.querySelectorAll('a.nav-link, .footer-links a, a[href^="#book"]');
+
+  allNavAnchors.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href.charAt(0) !== '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      e.preventDefault();
+
+      // close mobile menu if open
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+
+      overlay.classList.add('active');
+
+      setTimeout(() => {
+        const top = target.getBoundingClientRect().top + window.pageYOffset - (window.innerWidth < 760 ? 66 : 78);
+        window.scrollTo({ top, behavior: 'auto' });
+        setTimeout(() => {
+          overlay.classList.remove('active');
+        }, 80);
+      }, 420);
+    });
+  });
+
+  // ---------- active nav link on scroll ----------
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-link');
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navItems.forEach(n => {
+          n.classList.toggle('active', n.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(sec => spyObserver.observe(sec));
+
+  // ---------- reveal on scroll ----------
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ---------- booking form -> WhatsApp ----------
+  const bookingForm = document.getElementById('bookingForm');
+  const formStatus = document.getElementById('formStatus');
+  const WHATSAPP_NUMBER = '923127907010';
+
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const inquiry = document.getElementById('inquiry').value.trim();
+
+    if (!name || !inquiry) {
+      formStatus.textContent = 'Please fill in both fields.';
+      formStatus.classList.add('show');
+      return;
+    }
+
+    const message = `Hello Dr. Babar Dental Clinic, my name is ${name}. ${inquiry}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    formStatus.textContent = 'Opening WhatsApp…';
+    formStatus.classList.add('show');
+
+    window.open(url, '_blank', 'noopener');
+    bookingForm.reset();
+  });
+</script>
+
+</body>
+</html>
